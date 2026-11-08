@@ -7,7 +7,7 @@ DeepSeek Harness（dsh）的仓库外插件：agent 用 `email_send` 工具把�
 
 - **host 半边**（`host/`）：注册 `email_send` 工具与两条 exact Fetch 路由（`config` 的 GET/POST 与 `test` 的 POST），
   读写 `$DSH_HOME/notifier/config.json`，用 nodemailer 发信。
-- **浏览器半边**（`client/`）：在左侧栏加一个全局面板入口，点开后是设置页（SMTP 参数、收件人、保存、发送测试邮件）。
+- **浏览器半边**（`client/`）：在**全局设置**里加一个「邮件通知」栏目，内容是设置页（SMTP 参数、收件人、保存、发送测试邮件）。
 
 ## 要求
 
@@ -45,7 +45,7 @@ pnpm dsh web --patch <本仓库路径>\notifier.cordis.yml --port 8081 --no-open
 > （例如 `--port`）就把后面全部原样交给 web 应用，写在后面会被当成未知选项。
 > （`dsh web --patch X --port 8081 --no-open` ✅；`dsh web --port 8081 --patch X` ❌。）
 
-打开 `http://127.0.0.1:8081`，左侧栏会出现「邮件通知」入口（`order: 20`），点开就是设置页。
+打开 `http://127.0.0.1:8081`，设置弹窗（左下角「设置」）里会多出「邮件通知」栏目（`settings.section`，`order: 30`），点开就是设置页。
 
 挂载只有 `notifier.cordis.yml` 里那一行：行名写相对路径 `./host/index.ts`，app-boot 会把它锚成该文件所在目录的
 `file://` URL；`@deepseek-ai/dsh-client-modules` 按**行名**找到最近的 `package.json`（同目录那份），读它的
@@ -131,7 +131,7 @@ host/routes.ts          exact Fetch 路由（config / test 两个 path）
 host/mailer.ts          nodemailer 封装，transport 可注入
 host/attachments.ts     附件路径解析与越界校验
 host/tool.ts            email_send 工具定义
-client/index.tsx        main 面板 + sidebar.panellist 注册（两处同一个 id）
+client/index.tsx        设置栏目注册（settings.section）
 client/page.tsx         设置页（只用内联 style）
 client/locale.ts        zh / en 文案字典
 build/build-client.mjs  esbuild → lib/client.js（模块表 CJS 协议）

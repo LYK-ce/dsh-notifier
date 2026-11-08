@@ -1,6 +1,6 @@
 /**
  * 接线自查：把构建产物放进一个假的模块表 + 假 ctx 里执行 `apply`，
- * 断言 main 面板与 sidebar.panellist 两条注册确实发出去了、且 id 对得上。
+ * 断言往全局设置 `settings.section` 的那条注册确实发出去了、且 id 是 notifier。
  *
  * 这里只跑注册，不渲染组件：bundle 里的 React / primitives 绑定都在组件函数内部才被读取，
  * 所以空的 `require` 返回值就够；真要渲染得先装 React，而本包只声明它的类型。
@@ -170,30 +170,23 @@ test('locale：注册 notifier 命名空间，zh / en 两份字典', () => {
   assert.deepEqual(Object.keys(en).toSorted(), Object.keys(zh).toSorted())
 })
 
-test('slots：main 与 sidebar.panellist 各注册一次，且共用 id notifier', () => {
-  assert.deepEqual(client.injected, ['main', 'sidebar.panellist'])
-  assert.equal(client.slots.length, 2)
+test('slots：往全局设置的 settings.section 注册一次，id 是 notifier', () => {
+  assert.deepEqual(client.injected, ['settings.section'])
+  assert.equal(client.slots.length, 1)
 
-  const main = client.slots[0]
-  assert.equal(main?.slot, 'main')
-  assert.equal(main?.options.name, 'main')
-  assert.equal(main?.options.key, 'notifier')
-  assert.equal(main?.options.locale, 'notifier')
-  assert.equal(typeof main?.component, 'function')
-
-  const panel = client.slots[1]
-  assert.equal(panel?.slot, 'sidebar.panellist')
-  assert.equal(panel?.options.name, 'sidebar.panellist')
-  // 行 id 必须等于 main 的 key，否则点行选不中面板。
-  assert.equal(panel?.options.id, main?.options.key)
-  assert.equal(panel?.options.order, 20)
-  assert.equal(panel?.options.locale, 'notifier')
-  assert.equal(typeof panel?.component, 'function')
+  const section = client.slots[0]
+  assert.equal(section?.slot, 'settings.section')
+  assert.equal(section?.options.name, 'settings.section')
+  // 导航项身份：设置弹窗按 id 过滤与定位。
+  assert.equal(section?.options.id, 'notifier')
+  assert.equal(section?.options.order, 30)
+  assert.equal(section?.options.locale, 'notifier')
+  assert.equal(typeof section?.component, 'function')
 
   // label 是 thunk：语言切换时重新求值，t 被假实现折叠成键名。
-  const label = panel?.options.label
+  const label = section?.options.label
   assert.equal(typeof label, 'function')
-  if (typeof label !== 'function') throw new Error('panel label must be a thunk')
+  if (typeof label !== 'function') throw new Error('section label must be a thunk')
   assert.equal(label(), 'panel')
 })
 

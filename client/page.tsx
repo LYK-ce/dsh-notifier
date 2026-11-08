@@ -13,8 +13,8 @@ import type { PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-cl
 import { CONFIG_PATH, TEST_PATH } from '../shared/protocol.ts'
 import type { ConfigProblemReason, ConfigView, ErrorBody, SaveConfigBody, TestMailResponse } from '../shared/protocol.ts'
 
-/** 页面拿到的完整 props：main 面板的运行时份额加本命名空间的文案座位。 */
-export type NotifierPageProps = PropsRuntime<'main'> & PropsLocale<'notifier'>
+/** 页面拿到的完整 props：设置栏目的运行时份额加本命名空间的文案座位。 */
+export type NotifierPageProps = PropsRuntime<'settings.section'> & PropsLocale<'notifier'>
 
 /** 表单草稿。`port` 用字符串：输入框允许中间态，提交前才转数字。 */
 interface Draft {
