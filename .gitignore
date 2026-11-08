@@ -1,0 +1,6 @@
+node_modules/
+# lib/ 里只有 lib/client.js 是发布产物（dsh.client 声明的 bundle，缺了 dsh 启动就失败），
+# 必须进版本库；其余构建残渣忽略。
+lib/*
+!lib/client.js
+*.log
