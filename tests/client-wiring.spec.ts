@@ -153,7 +153,7 @@ test('bundle：以 package.json 的 name 登记，并导出 name / inject / appl
 test('bundle：只 require 基线模块，且都在注册期就解析', () => {
   // esbuild 按源文件各发一次 jsx-runtime 的 require，这里去重后比对模块集合。
   assert.deepEqual([...new Set(client.required)].toSorted(), [
-    '@deepseek-ai/dsh-client-ui-primitives',
+    '@deepseek-ai/dsh-client-ui-primitives/client',
     'react',
     'react/jsx-runtime',
   ])

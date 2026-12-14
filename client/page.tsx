@@ -8,8 +8,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
-import { Button, Input, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Input, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { CONFIG_PATH, TEST_PATH } from '../shared/protocol.ts'
 import type { ConfigProblemReason, ConfigView, ErrorBody, SaveConfigBody, TestMailResponse } from '../shared/protocol.ts'
 

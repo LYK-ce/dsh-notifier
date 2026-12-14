@@ -12,17 +12,30 @@ import { fileURLToPath } from 'node:url'
 /** 本包在模块表里的 id，必须等于 package.json 的 name。 */
 const ID = 'dsh-notifier'
 
-/** 基线模块：shell 静态播种，动态 bundle 只 require 不内联（packages/client/web/src/platform.ts）。 */
+/** 基线模块：shell 静态播种或 immediately 动态行提供，动态 bundle 只 require 不内联（packages/client/web/src/platform.ts）。 */
 const BASELINE = [
   'react',
   'react/jsx-runtime',
   'react-dom',
   'react-dom/client',
   '@deepseek-ai/cordis',
+  'zod',
+  '@tanstack/react-virtual',
   '@deepseek-ai/dsh-client-store',
   '@deepseek-ai/dsh-client-ui-slots',
   '@deepseek-ai/dsh-client-ui-primitives',
   '@deepseek-ai/dsh-client-ui-dockkit',
+]
+
+/**
+ * 动态 Client 包按 `<package>/client` 导出，模块表把它解析到同名包条目。
+ * 与 dsh 构建时的 `coversRequest` 一致：`/client` 去掉后缀后仍命中基线。
+ */
+const EXTERNALS = [
+  ...BASELINE,
+  ...BASELINE
+    .filter((name) => name.startsWith('@deepseek-ai/'))
+    .map((name) => `${name}/client`),
 ]
 
 /** 模块表注册头；`intro` 那行给出 CJS 的 module/exports 座位。 */
@@ -43,7 +56,7 @@ const result = spawnSync(process.execPath, [
   '--target=es2022',
   '--jsx=automatic',
   `--outfile=${join(root, 'lib', 'client.js')}`,
-  ...BASELINE.map((name) => `--external:${name}`),
+  ...EXTERNALS.map((name) => `--external:${name}`),
   `--banner:js=${BANNER}`,
   `--footer:js=${FOOTER}`,
 ], { stdio: 'inherit' })

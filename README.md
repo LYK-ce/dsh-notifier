@@ -11,8 +11,8 @@ DeepSeek Harness（dsh）的仓库外插件：agent 用 `email_send` 工具把�
 
 ## 要求
 
-- 一份 dsh `0.2.1-rc.2` 版本线的 checkout，或同版本的 `@deepseek-ai/dsh` 安装
-- Node `^22.19 || >=24`、pnpm
+- 一份 dsh `0.3.0-rc.2` 版本线的 checkout，或同版本的 `@deepseek-ai/dsh` 安装
+- Node `^24.22.3 || >=26.13.1`、pnpm
 
 ## 安装
 
@@ -159,9 +159,10 @@ pnpm run verify      # = typecheck && build && test
 
 ## 版本对齐
 
-- **peerDependencies 用范围**：`@deepseek-ai/cordis` 是 `^4.0.2`，其余 dsh 包是 `^0.2.1-rc.2`。
+- **peerDependencies 用范围**：`@deepseek-ai/cordis` 是 `^4.2.0`，其余 dsh 包是 `^0.3.0-rc.2`。
   profile 装着 dsh 的 installation，插件不该把 dsh 自己的包再装一份；范围让同一版本线的补丁版都放行。
-- **devDependencies 钉精确 `0.2.1-rc.2`**：只服务类型检查，跟随编译时所依据的类型。
+- **engines.dsh 声明兼容范围**：`^0.3.0-rc.2`，装进 profile 时 dsh 用它决定是否接受这个包。
+- **devDependencies 钉精确 `0.3.0-rc.2`**：只服务类型检查，跟随编译时所依据的类型。
 - **`nodemailer` 在 `dependencies`**：host 运行时真的会 import 它。
 - 客户端那一长串 `@deepseek-ai/dsh-client-*` 只在 `devDependencies`：dsh 的客户端能力靠 TypeScript 声明合并
   挂在 `Context` 上（`ctx.slots`、`ctx.locale` 等），运行时不进 profile。**用到哪个服务的类型，就把哪个包显式写进

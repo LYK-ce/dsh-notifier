@@ -3,8 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { Session } from '@deepseek-ai/dsh-session'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Session } from '@deepseek-ai/dsh-session'
 import type { NotifierConfig } from '../shared/protocol.ts'
 import { ConfigStore } from '../host/config-store.ts'
 import type { MailTransport, SentMail, SmtpMessage } from '../host/mailer.ts'
@@ -70,7 +69,8 @@ async function withTool(run: (harness: Harness) => Promise<void>, config?: Notif
  * @returns 只带 agent 会话的执行上下文。
  */
 function execFor(): ToolSessionContext {
-  return { agent: { session: Session.create(SessionId('notifier-tool')) } }
+  // 工作目录由上面的假实现直接给，工具只要求上下文里挂着一个会话。
+  return { agent: { session: {} as Session } }
 }
 
 /**

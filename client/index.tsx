@@ -16,7 +16,7 @@ import { NS, en, zh } from './locale.ts'
 import type { NotifierKey } from './locale.ts'
 import { NotifierPage } from './page.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** 邮件通知设置栏目的文案。 */
     notifier: NotifierKey

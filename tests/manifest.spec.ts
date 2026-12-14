@@ -107,8 +107,10 @@ test('bundle：只 require 模块表基线，不夹带任何其它包', () => {
     : stringArrayOf(readFileSync(join(ROOT, 'build', 'build-client.mjs'), 'utf8'), 'BASELINE')
   assert.ok(baseline !== undefined, 'neither the shell baseline nor the bundler baseline was readable')
 
+  // `<package>/client` 是动态 Client 包条目的推荐写法；模块表按去掉 `/client` 后的包名查基线。
   for (const specifier of required) {
-    assert.ok(baseline.includes(specifier), `bundle requires "${specifier}", which the module-table baseline does not supply`)
+    const request = specifier.endsWith('/client') ? specifier.slice(0, -'/client'.length) : specifier
+    assert.ok(baseline.includes(request), `bundle requires "${specifier}", which the module-table baseline does not supply`)
   }
 })
 
